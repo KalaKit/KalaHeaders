@@ -253,6 +253,11 @@ namespace KalaHeaders::KalaString
 				: "Failed to convert hex to dec because inString is too large for u64!";
 		}
 
+		if (error.ptr != inString.data() + inString.size())
+		{
+			return "Failed to convert hex to dec because inString is not a valid hex string!";
+		}
+
 		outValue = result;
 		return "";
 	}
